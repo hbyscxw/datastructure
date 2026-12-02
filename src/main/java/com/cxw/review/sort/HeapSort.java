@@ -12,14 +12,14 @@ import static com.cxw.review.sort.SortDemo.swap;
 public class HeapSort {
     public static void main(String[] args) {
         int[] ary = {1,5,6,4,11,3,51,41};
-        //调整成大根堆
+        //调整成大根堆，最大值在堆顶
         for (int i = 0; i < ary.length; i++) {
             adjustHeap(ary,i);
         }
         System.out.println(Arrays.toString(ary));
         for (int i = ary.length-1; i >=0 ; i--) {
-            swap(ary,0,i);
-            doAdjustHeap(ary,0,i-1);
+            swap(ary,0,i); //把最大值放到最后
+            doAdjustHeap(ary,0,i-1); //重新调整堆
         }
         System.out.println(Arrays.toString(ary));
     }

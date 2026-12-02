@@ -7,7 +7,8 @@ import java.util.Map;
 /**
  * @author chengxuwei
  * @date 2021-03-01 10:31
- * @description 零钱兑换
+ * @description 322.零钱兑换
+ * coinChange([1,2,5],11) = min(coinChange([1,2,5],11-1),coinChange([1,2,5],11-2),coinChange([1,2,5],11-5))+1
  * https://leetcode-cn.com/problems/coin-change/
  */
 public class CoinChange {
@@ -25,6 +26,7 @@ public class CoinChange {
      * @return
      */
     public int violenceRecursive(int[] coins,int amount){
+        //base case
         if(amount<0){
             return -1;
         }
@@ -33,6 +35,8 @@ public class CoinChange {
         }
         int count = Integer.MAX_VALUE;
         for (int coin : coins) {
+            //状态转移方程，子问题 amount - coin
+            //当期的一次选择 coin 1次  + 子问题 res 次
             int res = violenceRecursive(coins,amount-coin);
             if(res==-1){
                 continue;

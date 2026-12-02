@@ -14,8 +14,11 @@ public class SortDemo {
         quickSort(ary);
         System.out.println(Arrays.toString(ary));
     }
-
-    //基数排序
+    /**
+     * 基数排序
+     * 创建0-9号桶，然后按照个位放入桶中，还原，按照十位放入桶中，还原，按照百位放入桶中，还原，直至最高位，还原，即形成有序队列
+     * @param ary
+     */
     private static void radixSort(int[] ary) {
         //取最大位
         int max = ary[0];
@@ -104,7 +107,11 @@ public class SortDemo {
         */
     }
 
-    //归并排序
+    /**
+     * 归并排序
+     * 1.将数组从中间一分为二，再将两个数组一分为二，直至数组中只有一个元素，然后将两个数组合并，再将两个合并后的数组合并，直至合并成一个有序数组
+     * @param ary
+     */
     private static void mergeSort(int[] ary) {
         doMergeSort(ary, 0, ary.length - 1);
     }
@@ -149,7 +156,13 @@ public class SortDemo {
         System.arraycopy(temp, 0, ary, start, temp.length);
     }
 
-    //快速排序
+    /**
+     * 快速排序
+     * 1.从数列中挑出一个元素，称为"基准"（pivot），
+     * 2.重新排列数列，所有元素比基准值小的摆放在基准前面，所有元素比基准值大的摆在基准的后面（相同的数可以到任一边）。在这个分区退出之后，该基准就处于数列的中间位置。这个称为分区（partition）操作
+     * 3.递归地（recursive）把小于基准值元素的子数列和大于基准值元素的子数列排序
+     * @param ary
+     */
     public static void quickSort(int[] ary) {
         doQuickSort2(ary, 0, ary.length - 1);
     }
@@ -218,8 +231,13 @@ public class SortDemo {
         }
 
     }
-
-    //希尔排序
+    /**
+     * 希尔排序
+     * 1.选择一个增量序列t1，t2，……，tk，其中ti+1=<ti/2>，tk=1；
+     * 2.按增量序列个数k，对序列进行k 趟排序；
+     * 3.每趟排序，根据对应的增量ti，将待排序列分割成若干长度为m 的子序列，分别对每组子序列进行直接插入排序。仅增量因子为1 时，算法结束。
+     * @param ary
+     */
     private static void shellChangeSort(int[] ary) {
         /*
         //第一轮
@@ -251,7 +269,6 @@ public class SortDemo {
         }
     }
 
-    //希尔排序2
     private static void shellInsertSort(int[] ary) {
         for (int step = ary.length / 2; step > 0; step /= 2) {
             for (int i = step; i < ary.length; i++) {
@@ -292,7 +309,6 @@ public class SortDemo {
 //        }
     }
 
-    //插入排序
     private static void insertSort(int[] ary) {
         for (int i = 1; i < ary.length; i++) {
             int insertValue = ary[i];
@@ -314,8 +330,9 @@ public class SortDemo {
     }
 
     /**
-     * 插入排序2
-     * 算法时间复杂度
+     * 插入排序
+     * 算法时间复杂度 O(n^2)
+     *
      * @param ary
      */
     public static void insertSort2(int[] ary) {
@@ -335,6 +352,7 @@ public class SortDemo {
     /**
      * 选择排序
      * 算法时间复杂度 O(n^2) 交换过程比冒泡少，比冒泡快
+     *
      * @param ary
      */
     public static void selectSort(int[] ary) {
@@ -357,6 +375,7 @@ public class SortDemo {
     /**
      * 冒泡排序
      * 算法时间复杂度 O(n^2)
+     *
      * @param ary
      */
     private static void bubbleSort(int[] ary) {

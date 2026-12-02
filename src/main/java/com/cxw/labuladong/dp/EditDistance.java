@@ -3,10 +3,13 @@ package com.cxw.labuladong.dp;
 /**
  * @author chengxuwei
  * @date 2021-03-02 16:15
- * @description 编辑距离
+ * @description 72.编辑距离
  * https://leetcode-cn.com/problems/edit-distance/
  * 解析
  * https://labuladong.gitbook.io/algo-en/v/master/dong-tai-gui-hua-xi-lie/zi-xu-lie-lei-xing-wen-ti/bian-ji-ju-li
+ * base case
+ * i == -1 ,return j+1; //i走到头，需要删除j+1个字符（j从0开始所以要加1）
+ * j == -1 ,return i+1;//j走到头，需要删除i+1个字符
  * if(s1[i]==s2[j]){
  *     1.啥都不做
  *     2.i j同时移动一个字符

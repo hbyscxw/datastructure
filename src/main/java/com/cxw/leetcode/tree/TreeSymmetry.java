@@ -9,25 +9,22 @@ import java.util.Queue;
  * @description
  * 给定一个二叉树，检查它是否是镜像对称的。
  *
- *  
  *
- * 例如，二叉树 [1,2,2,3,4,4,3] 是对称的。
+ * 例如，二叉树[1,2,2,3,4,4,3] 是对称的。
  *
  *     1
  *    / \
  *   2   2
  *  / \ / \
  * 3  4 4  3
- *  
  *
- * 但是下面这个 [1,2,2,null,3,null,3] 则不是镜像对称的:
+ * 但是下面这个[1,2,2,null,3,null,3] 则不是镜像对称的:
  *
  *     1
  *    / \
  *   2   2
  *    \   \
  *    3    3
- *  
  *
  * 进阶：
  *
@@ -40,8 +37,8 @@ import java.util.Queue;
 public class TreeSymmetry {
 
     public static void main(String[] args) {
-        int[] ary = {1,2,2,3,4,4,3};
-        TreeNode root = aryToTree(ary);
+        Integer[] ary = {1,2,2,3,4,4,3};
+        TreeNode root = TreeUtils.aryToTree(ary);
         TreeSymmetry ts = new TreeSymmetry();
         System.out.println(ts.isSymmetric(root));
     }
@@ -102,39 +99,5 @@ public class TreeSymmetry {
             return false;
         }
 
-    }
-    private static TreeNode aryToTree(int[] ary) {
-        if(ary==null||ary.length==0){
-            return null;
-        }
-        TreeNode[] nodes = new TreeNode[ary.length];
-        for (int i = 0; i < ary.length; i++) {
-            nodes[i] = new TreeNode(ary[i]);
-        }
-        for (int i = 0; i < ary.length; i++) {
-            if(i*2+1<ary.length){
-                nodes[i].left = nodes[i*2+1];
-            }
-            if(i*2+2<ary.length){
-                nodes[i].right = nodes[i*2+2];
-            }
-
-        }
-        return nodes[0];
-    }
-}
-class TreeNode {
-    int val;
-    TreeNode left;
-    TreeNode right;
-    TreeNode(int x) { val = x; }
-
-    @Override
-    public String toString() {
-        return "TreeNode{" +
-                "val=" + val +
-                ", left=" + (left!=null?left.val:" ") +
-                ", right=" + (right!=null?right.val:" ") +
-                '}';
     }
 }
